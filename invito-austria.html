@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Austria · 10 giorni · ~200 € a testa</title>
+<meta name="description" content="Roadtrip low budget in Austria: 1.945 km, 10 giorni, si dorme in auto, si mangia pasta al pesto. Un posto libero.">
+<style>
+  :root{
+    --carta:#EDE6D5;
+    --carta-scura:#E2D9C4;
+    --ink:#17232B;
+    --ink-tenue:#5C6B72;
+    --blu:#16457A;
+    --rosso:#CE2B26;
+    --lago:#2C7F72;
+
+    --display:"Arial Narrow","Helvetica Neue Condensed","Liberation Sans Narrow","Roboto Condensed","Nimbus Sans Narrow",Impact,sans-serif;
+    --testo:Georgia,"Iowan Old Style","Palatino Linotype","Book Antiqua",serif;
+    --dati:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+  }
+
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--carta);
+    color:var(--ink);
+    font-family:var(--testo);
+    font-size:17px;
+    line-height:1.6;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:0 22px 80px}
+
+  /* ---------- tipografia ---------- */
+  .eyebrow{
+    font-family:var(--dati);
+    font-size:11px;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--ink-tenue);
+    margin:0 0 14px;
+  }
+  h1{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(64px,21vw,132px);
+    line-height:.84;
+    letter-spacing:-.02em;
+    text-transform:uppercase;
+    margin:0;
+  }
+  h2{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(26px,7vw,36px);
+    line-height:1;
+    letter-spacing:.01em;
+    text-transform:uppercase;
+    margin:0 0 6px;
+  }
+  h3{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:21px;
+    letter-spacing:.02em;
+    text-transform:uppercase;
+    margin:0 0 2px;
+    line-height:1.1;
+  }
+  p{margin:0 0 14px}
+  .occhiello{
+    font-family:var(--dati);
+    font-size:11px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--ink-tenue);
+    margin:0 0 22px;
+  }
+  strong{font-weight:700}
+
+  /* ---------- testata ---------- */
+  header{padding:46px 0 34px}
+  .sottotitolo{
+    font-size:19px;
+    line-height:1.45;
+    margin:20px 0 26px;
+    max-width:30ch;
+  }
+  .rosso{color:var(--rosso)}
+
+  .quadro{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    border-top:2px solid var(--ink);
+    border-bottom:2px solid var(--ink);
+  }
+  .quadro div{
+    padding:14px 12px 16px;
+    border-right:1px solid rgba(23,35,43,.22);
+  }
+  .quadro div:last-child{border-right:0}
+  .quadro dt{
+    font-family:var(--dati);
+    font-size:9.5px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--ink-tenue);
+    margin:0 0 4px;
+  }
+  .quadro dd{
+    margin:0;
+    font-family:var(--display);
+    font-weight:700;
+    font-size:29px;
+    line-height:1;
+  }
+  .quadro dd span{font-size:14px;letter-spacing:.04em}
+
+  .data{
+    font-family:var(--dati);
+    font-size:12.5px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    padding:14px 0 0;
+    color:var(--ink-tenue);
+  }
+  .data b{color:var(--rosso);font-weight:400}
+
+  /* ---------- sezioni ---------- */
+  section{padding:44px 0 0}
+  .regola{
+    border-left:3px solid var(--rosso);
+    padding:2px 0 2px 16px;
+    margin:0 0 22px;
+  }
+  .regola p{margin:4px 0 0;color:#2C3B43}
+
+  /* ---------- il percorso: nastro chilometrico ---------- */
+  .nastro{list-style:none;margin:0;padding:0;position:relative}
+  .nastro::before{
+    content:"";
+    position:absolute;
+    left:63px;top:8px;bottom:26px;
+    width:2px;
+    background:var(--blu);
+  }
+  .tappa{
+    display:grid;
+    grid-template-columns:52px 22px 1fr;
+    gap:0 12px;
+    align-items:start;
+    padding:0 0 26px;
+  }
+  .km{
+    font-family:var(--dati);
+    font-size:12px;
+    text-align:right;
+    padding-top:3px;
+    color:var(--ink-tenue);
+    white-space:nowrap;
+  }
+  .tacca{
+    position:relative;
+    height:22px;
+  }
+  .tacca::after{
+    content:"";
+    position:absolute;
+    left:3px;top:6px;
+    width:11px;height:11px;
+    border-radius:50%;
+    background:var(--carta);
+    border:2.5px solid var(--blu);
+  }
+  .tappa[data-tipo="lago"] .tacca::after{border-color:var(--lago);background:var(--lago)}
+  .tappa[data-tipo="casa"] .tacca::after{border-color:var(--rosso);background:var(--rosso)}
+  .tappa[data-tipo="perno"] .tacca::after{
+    width:15px;height:15px;left:1px;top:4px;
+    border-color:var(--blu);background:var(--blu);
+  }
+  .tappa p{margin:2px 0 0;font-size:15.5px;line-height:1.5;color:#2C3B43}
+  .giorni{
+    font-family:var(--dati);
+    font-size:10px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--ink-tenue);
+    display:block;
+    margin:0 0 3px;
+  }
+  .legenda{
+    font-family:var(--dati);
+    font-size:10.5px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--ink-tenue);
+    display:flex;
+    flex-wrap:wrap;
+    gap:16px;
+    padding:6px 0 0 87px;
+  }
+  .legenda i{
+    display:inline-block;width:9px;height:9px;border-radius:50%;
+    margin-right:6px;vertical-align:middle;
+  }
+
+  /* ---------- conto ---------- */
+  .conto{
+    border-top:2px solid var(--ink);
+    margin-top:6px;
+  }
+  .riga{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:14px;
+    padding:11px 0;
+    border-bottom:1px solid rgba(23,35,43,.18);
+    font-family:var(--dati);
+    font-size:13.5px;
+  }
+  .riga span:first-child{letter-spacing:.02em}
+  .riga span:last-child{white-space:nowrap}
+  .riga.totale{
+    border-bottom:2px solid var(--ink);
+    font-size:16px;
+    padding:15px 0;
+  }
+  .riga.totale span:last-child{color:var(--rosso);font-weight:700}
+  .nota{
+    font-size:14.5px;
+    color:var(--ink-tenue);
+    margin-top:14px;
+    line-height:1.55;
+  }
+
+  /* ---------- liste ---------- */
+  ul.zaino{list-style:none;margin:0;padding:0}
+  ul.zaino li{
+    padding:9px 0 9px 26px;
+    border-bottom:1px solid rgba(23,35,43,.16);
+    position:relative;
+    font-size:16px;
+  }
+  ul.zaino li::before{
+    content:"";
+    position:absolute;left:0;top:15px;
+    width:11px;height:11px;
+    border:1.5px solid var(--ink);
+  }
+  ul.zaino li b{font-weight:700}
+  ul.zaino li em{
+    display:block;font-style:normal;font-size:13.5px;color:var(--ink-tenue);
+  }
+
+  .stop{
+    background:var(--carta-scura);
+    border-left:3px solid var(--ink);
+    padding:20px 20px 8px;
+    margin-top:6px;
+  }
+  .stop ul{margin:0;padding-left:20px}
+  .stop li{margin-bottom:10px;font-size:16px}
+
+  .chiusura{
+    margin-top:46px;
+    padding-top:26px;
+    border-top:2px solid var(--ink);
+  }
+  .chiusura p{font-size:18px;max-width:34ch}
+
+  /* ---------- i due bottoni ---------- */
+  .azioni{display:grid;gap:10px;margin:26px 0 0}
+  .cta{
+    font-family:var(--display);
+    font-size:24px;letter-spacing:.05em;text-transform:uppercase;
+    padding:18px 16px;width:100%;text-align:center;
+    border:2px solid var(--ink);border-radius:2px;
+    cursor:pointer;line-height:1;
+    -webkit-appearance:none;appearance:none;
+  }
+  .cta{display:block;text-decoration:none;box-sizing:border-box}
+  .cta-si{background:var(--rosso);border-color:var(--rosso);color:var(--carta)}
+  .cta-si:hover{background:#AE2320;border-color:#AE2320}
+  .cta-no{background:transparent;color:var(--ink)}
+  .cta-no span{color:var(--rosso)}
+  .cta-no:hover{background:var(--carta-scura)}
+  .cta:focus-visible{outline:3px solid var(--blu);outline-offset:3px}
+
+  .pronto{
+    margin-top:14px;
+    background:var(--carta-scura);
+    border:2px solid var(--ink);border-top-width:7px;
+    padding:18px 18px 16px;
+  }
+  .pronto[hidden]{display:none}
+  .pronto h3{margin-bottom:4px}
+  .pronto > p{font-size:15px;color:var(--ink-tenue);margin-bottom:14px}
+  .dato{
+    display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+    padding:9px 0;border-bottom:1px solid rgba(23,35,43,.2);
+    font-family:var(--dati);font-size:12.5px;letter-spacing:.02em;
+  }
+  .dato b{font-family:var(--display);font-size:21px;font-weight:700;white-space:nowrap}
+  .dato.svolta{border-bottom:0;border-top:2px solid var(--ink);margin-top:4px;padding-top:13px}
+  .dato.svolta b{color:var(--rosso)}
+  .pronto .coda{font-size:15px;margin:14px 0 0}
+
+  .mini{display:inline-block;text-decoration:none;box-sizing:border-box;
+    background:none;color:var(--ink);
+    border:1.5px solid var(--ink);border-radius:2px;
+    font-family:var(--dati);font-size:11px;letter-spacing:.13em;text-transform:uppercase;
+    padding:11px 15px;margin-top:14px;cursor:pointer;
+  }
+  .mini:hover{background:var(--ink);color:var(--carta)}
+  .mini:focus-visible{outline:3px solid var(--blu);outline-offset:3px}
+
+  .altrove{
+    display:block;text-align:center;margin:14px 0 0;
+    font-family:var(--dati);font-size:11px;letter-spacing:.11em;text-transform:uppercase;
+    color:var(--ink-tenue);background:none;border:0;cursor:pointer;width:100%;
+    text-decoration:underline;text-underline-offset:4px;
+  }
+  .altrove:hover{color:var(--ink)}
+  .altrove:focus-visible{outline:2px solid var(--blu);outline-offset:3px}
+  .esito{
+    font-family:var(--dati);font-size:11px;letter-spacing:.13em;text-transform:uppercase;
+    color:var(--lago);text-align:center;margin:14px 0 0;min-height:17px;
+  }
+  .ripiego{
+    width:100%;margin-top:12px;box-sizing:border-box;
+    background:var(--carta);color:var(--ink);border:1.5px solid var(--ink);border-radius:2px;
+    font-family:var(--dati);font-size:13px;line-height:1.5;padding:11px;resize:vertical;
+  }
+  .ripiego[hidden]{display:none}
+
+  @media (max-width:400px){
+    .quadro dd{font-size:24px}
+    .tappa{grid-template-columns:44px 20px 1fr}
+    .nastro::before{left:55px}
+    .legenda{padding-left:77px}
+  }
+  @media print{
+    body{background:#fff}
+    section{page-break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Invito · Roadtrip · Estate 2026</p>
+  <h1>Austria<br>in una<br>Micra</h1>
+  <p class="sottotitolo">Dieci giorni fino a Vienna e ritorno. Si dorme in macchina, si mangia pasta al pesto, si beve alle fontanelle. <span class="rosso">Costa quanto un weekend normale.</span></p>
+
+  <dl class="quadro">
+    <div><dt>Durata</dt><dd>10 <span>gg</span></dd></div>
+    <div><dt>Distanza</dt><dd>1.945 <span>km</span></dd></div>
+    <div><dt>A testa</dt><dd>~200 <span>€</span></dd></div>
+  </dl>
+  <p class="data">Lun <b>7</b> → mer <b>16 settembre 2026</b> · Posti liberi <b>1</b></p>
+  <p class="data" style="padding-top:6px;text-transform:none;letter-spacing:0;font-family:var(--testo);font-size:15px">Le date si possono spostare in avanti di qualche giorno, non di settimane: dopo il 20 settembre l'acqua dei laghi scende sotto i 17 gradi e metà del viaggio perde senso.</p>
+</header>
+
+<section>
+  <h2>Le regole del gioco</h2>
+  <p class="occhiello">Dette subito, così non ci sono sorprese</p>
+
+  <div class="regola">
+    <h3>Si dorme in auto</h3>
+    <p>Sedili reclinati, in parcheggi gratuiti e autorizzati. In Austria dormire in macchina è legale; campeggiare fuori dai campeggi no. Quindi niente tavolino e sedie: si arriva tardi e si riparte presto.</p>
+  </div>
+
+  <div class="regola">
+    <h3>Si mangia pasta al pesto</h3>
+    <p>E pane e tonno. Fornello a gas, un pasto caldo al giorno. Il tonno c'è già. Chi vuole aggiungere frutta e verdura la mette nel conto comune.</p>
+  </div>
+
+  <div class="regola">
+    <h3>Si beve alle fontanelle</h3>
+    <p>L'acqua di rete austriaca è ottima ovunque e Vienna ha mille fontanelle pubbliche. Ognuno porta la sua tanica da 5 litri.</p>
+  </div>
+
+  <div class="regola">
+    <h3>La doccia è il lago</h3>
+    <p>Sei laghi in dieci giorni. Quando serve una doccia vera, piscina comunale a 4-5 €, li mettiamo nella riserva comune.</p>
+  </div>
+
+  <div class="regola">
+    <h3>Si va a settembre, e si sente</h3>
+    <p>Di giorno 20-24 gradi e i laghi ancora sui 21: si fa il bagno tranquillamente. Di notte è un'altra storia. In Carinzia si scende sugli 8 gradi, in Tirolo sui 4. Serve un sacco a pelo vero, non uno estivo. In cambio le scuole austriache sono già ripartite e i laghi sono deserti.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Il percorso</h2>
+  <p class="occhiello">Chilometri contati da casa</p>
+
+  <ol class="nastro">
+    <li class="tappa" data-tipo="casa">
+      <span class="km">km 0</span><span class="tacca"></span>
+      <div><span class="giorni">Giorno 1</span><h3>Lissone</h3><p>Partenza all'alba. Statali fino a Tarvisio per non pagare pedaggi.</p></div>
+    </li>
+    <li class="tappa" data-tipo="lago">
+      <span class="km">km 490</span><span class="tacca"></span>
+      <div><span class="giorni">Giorni 1-2</span><h3>Faaker See</h3><p>Acqua turchese sotto le Caravanche. Accesso libero al Panorama Beach, scivolo e bagni gratis.</p></div>
+    </li>
+    <li class="tappa" data-tipo="lago">
+      <span class="km">km 580</span><span class="tacca"></span>
+      <div><span class="giorni">Giorno 2</span><h3>Ossiacher See · Wörthersee</h3><p>Due laghi carinziani in un giorno. Bagno nella baia est di Klagenfurt, quella libera.</p></div>
+    </li>
+    <li class="tappa">
+      <span class="km">km 715</span><span class="tacca"></span>
+      <div><span class="giorni">Giorno 3</span><h3>Graz</h3><p>Piatta, girabile a piedi, gratis. Murinsel e quartiere Lend.</p></div>
+    </li>
+    <li class="tappa" data-tipo="lago">
+      <span class="km">km 900</span><span class="tacca"></span>
+      <div><span class="giorni">Giorno 4</span><h3>Neusiedler See</h3><p>Lago di steppa profondo un metro e mezzo. Orizzonte piatto, vento costante, sembra un'altra latitudine.</p></div>
+    </li>
+    <li class="tappa" data-tipo="perno">
+      <span class="km">km 965</span><span class="tacca"></span>
+      <div><span class="giorni">Giorni 4-7 · tre giorni pieni</span><h3>Vienna</h3><p>Si parcheggia gratis nel 22° distretto e si entra in metro. Centro storico, Prater, giardini di Schönbrunn, Naschmarkt: quasi tutto a costo zero. Bagno nell'Alte Donau dentro città.</p></div>
+    </li>
+    <li class="tappa" data-tipo="lago">
+      <span class="km">km 1.255</span><span class="tacca"></span>
+      <div><span class="giorni">Giorno 8</span><h3>Mondsee</h3><p>Passando per la Wachau lungo il Danubio. Uno dei laghi più caldi d'Austria.</p></div>
+    </li>
+    <li class="tappa" data-tipo="lago">
+      <span class="km">km 1.505</span><span class="tacca"></span>
+      <div><span class="giorni">Giorno 9</span><h3>Wolfgangsee · Salisburgo</h3><p>Poi si taglia dentro la Germania: autostrade gratis fino in Tirolo.</p></div>
+    </li>
+    <li class="tappa" data-tipo="casa">
+      <span class="km">km 1.945</span><span class="tacca"></span>
+      <div><span class="giorni">Giorno 10</span><h3>Achensee → Brennero → casa</h3><p>Ultimo lago, poi il passo del Brennero sulla statale vecchia. Rientro in serata.</p></div>
+    </li>
+  </ol>
+  <p class="legenda">
+    <span><i style="background:#2C7F72"></i>Lago</span>
+    <span><i style="background:#16457A"></i>Città</span>
+    <span><i style="background:#CE2B26"></i>Casa</span>
+  </p>
+</section>
+
+<section>
+  <h2>Quanto ti costa</h2>
+  <p class="occhiello">In due, cassa comune · cifre reali</p>
+
+  <div class="conto">
+    <div class="riga"><span>Carburante · metà</span><span>110 €</span></div>
+    <div class="riga"><span>Vignetta austriaca · metà</span><span>6,50 €</span></div>
+    <div class="riga"><span>Mezzi Vienna · 7 giorni</span><span>20 €</span></div>
+    <div class="riga"><span>Spesa cibo · metà</span><span>33 €</span></div>
+    <div class="riga"><span>Gas per il fornello · metà</span><span>4 €</span></div>
+    <div class="riga"><span>Riserva · docce, imprevisti</span><span>25 €</span></div>
+    <div class="riga totale"><span>Totale a testa</span><span>~200 €</span></div>
+  </div>
+  <p class="nota">Zero pedaggi italiani: si va di statale. Zero ingressi a pagamento salvo che tu non voglia entrare in qualcosa di specifico, in quel caso lo paghi tu. Il carburante lo mettiamo in cassa comune e si divide a fine viaggio sullo scontrino, non a occhio.</p>
+</section>
+
+<section>
+  <h2>Cosa porti tu</h2>
+  <p class="occhiello">Da spuntare prima di partire</p>
+  <ul class="zaino">
+    <li><b>Sacco a pelo da comfort 0 °C</b><em>Non uno estivo: a settembre in Tirolo la notte tocca i 4 gradi</em></li>
+    <li><b>Materassino sottile, cuscino, berretto di lana</b><em>Dieci notti sono lunghe e si perde calore dalla testa</em></li>
+    <li><b>Tanica acqua da 5 litri</b></li>
+    <li><b>Telo microfibra e ciabatte</b></li>
+    <li><b>Powerbank</b><em>Si ricarica in macchina durante i trasferimenti</em></li>
+    <li><b>Carta d'identità valida per l'espatrio</b></li>
+    <li><b>Tessera sanitaria europea</b><em>Il retro della tessera sanitaria, verifica che non sia scaduta</em></li>
+    <li><b>Mascherina per gli occhi e tappi</b><em>Si dorme sotto i lampioni</em></li>
+    <li><b>200 € in contanti</b><em>Molti parcheggi e fontanelle non hanno POS</em></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Non venire se</h2>
+  <div class="stop">
+    <ul>
+      <li>Ti serve una doccia calda tutte le sere.</li>
+      <li>Dieci giorni di pasta al pesto ti sembrano una punizione e non un dettaglio.</li>
+      <li>Vuoi decidere tutto sul momento: i posti dove si dorme si scelgono la sera prima, non alle due di notte.</li>
+      <li>Hai bisogno di spazio tuo. La Micra è piccola e per dieci giorni siamo praticamente sempre a mezzo metro l'uno dall'altro.</li>
+    </ul>
+  </div>
+  <p class="nota">Nessun problema se è così. Meglio dirlo adesso che a Klagenfurt.</p>
+</section>
+
+<div class="chiusura">
+  <p>Se ti va, fammi sapere entro <strong>domenica 30 agosto</strong>. Da lì blocco le date, compro la vignetta e facciamo la spesa insieme.</p>
+
+  <div class="azioni">
+    <a class="cta cta-si" id="ctaSi" href="https://wa.me/393429347423?text=Ci%20sto.%20Austria%2C%207-16%20settembre.%20Metto%20i%20200%20%E2%82%AC%2C%20porto%20sacco%20a%20pelo%20da%200%20gradi%20e%20la%20tanica%20dell%27acqua.%20Dimmi%20quando%20facciamo%20la%20spesa." target="_blank" rel="noopener">Voglio venire</a>
+    <button type="button" class="cta cta-no" id="ctaNo" aria-expanded="false" aria-controls="pronto">voglio <span>s</span>venire</button>
+  </div>
+  <button type="button" class="altrove" id="ctaCopiaSi">Non usi WhatsApp? Copia la risposta</button>
+
+  <div class="pronto" id="pronto" hidden>
+    <h3>Sali sotto il naso</h3>
+    <p>Riprenditi, e leggi i numeri veri prima di decidere.</p>
+
+    <div class="dato"><span>Chilometri in una Micra del 2003</span><b>1.945</b></div>
+    <div class="dato"><span>Notti sui sedili reclinati</span><b>10</b></div>
+    <div class="dato"><span>Minima notturna in Tirolo</span><b>4 °C</b></div>
+    <div class="dato"><span>Piatti di pasta al pesto</span><b>~30</b></div>
+    <div class="dato"><span>Docce calde garantite</span><b>0</b></div>
+    <div class="dato svolta"><span>Quanto ti costa tutto questo</span><b>200 €</b></div>
+
+    <p class="coda">Se dopo questi sei ancora in piedi, il bottone rosso è qua sopra. Se invece è no, va benissimo: copia due righe e me le mandi, senza giri.</p>
+    <a class="mini" id="ctaNoGrazie" href="https://wa.me/393429347423?text=Per%20stavolta%20passo%2C%20ma%20%C3%A8%20una%20bella%20idea.%20Fammi%20una%20foto%20del%20Neusiedler%20See." target="_blank" rel="noopener">Mandagli il no</a>
+  </div>
+
+  <p class="esito" id="esito" role="status" aria-live="polite"></p>
+  <textarea class="ripiego" id="ripiego" rows="3" readonly hidden aria-label="Testo da copiare a mano"></textarea>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var SI = "Ci sto. Austria, 7-16 settembre. Metto i 200 \u20ac, porto sacco a pelo da 0 gradi e la tanica dell'acqua. Dimmi quando facciamo la spesa.";
+  var NO = "Per stavolta passo, ma \u00e8 una bella idea. Fammi una foto del Neusiedler See.";
+
+  var esito = document.getElementById("esito");
+  var ripiego = document.getElementById("ripiego");
+  var timer;
+
+  function avvisa(t, colore){
+    clearTimeout(timer);
+    esito.textContent = t;
+    esito.style.color = colore || "";
+    timer = setTimeout(function(){ esito.textContent = ""; }, 4000);
+  }
+
+  function aMano(t){
+    ripiego.value = t;
+    ripiego.hidden = false;
+    ripiego.focus();
+    ripiego.select();
+    avvisa("Selezionalo e copialo a mano", "#CE2B26");
+  }
+
+  function vecchioMetodo(t){
+    try{
+      var ta = document.createElement("textarea");
+      ta.value = t;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "0";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, t.length);
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    }catch(e){ return false; }
+  }
+
+  function copia(t){
+    ripiego.hidden = true;
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(t).then(function(){
+        avvisa("Copiato \u2014 incollalo in chat");
+      }).catch(function(){
+        if(vecchioMetodo(t)) avvisa("Copiato \u2014 incollalo in chat"); else aMano(t);
+      });
+    } else {
+      if(vecchioMetodo(t)) avvisa("Copiato \u2014 incollalo in chat"); else aMano(t);
+    }
+  }
+
+  document.getElementById("ctaCopiaSi").addEventListener("click", function(){ copia(SI); });
+
+  document.getElementById("ctaNo").addEventListener("click", function(){
+    var pannello = document.getElementById("pronto");
+    var aperto = pannello.hidden;
+    pannello.hidden = !aperto;
+    this.setAttribute("aria-expanded", aperto ? "true" : "false");
+    if(aperto) pannello.scrollIntoView({block:"nearest"});
+  });
+})();
+</script>
+
+</div>
+</body>
+</html>
